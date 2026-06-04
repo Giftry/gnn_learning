@@ -39,21 +39,29 @@ def plot_test_results(predictions, targets, num_nodes_to_plot=4, save_path="test
     plt.show()
 
 
-def plot_training_loss(losses, save_path="training_loss.png"):
+def plot_training_loss(losses, smoothed_losses=None, save_path="training_loss.png"):
     """
-    绘制训练损失曲线
+    绘制训练损失曲线（支持原始loss和EMA平滑loss）
 
     Args:
-        losses: 损失列表
+        losses: 原始损失列表
+        smoothed_losses: EMA平滑后的损失列表（可选）
         save_path: 保存路径
     """
     plt.figure(figsize=(10, 4))
-    plt.plot(losses, color="green", linewidth=1.5)
+    
+    # 绘制原始loss
+    plt.plot(losses, color="#1f77b4", linewidth=1.5, alpha=0.6, label="Raw Loss")
+    
+    # 绘制平滑后的loss
+    if smoothed_losses is not None:
+        plt.plot(smoothed_losses, color="#ff7f0e", linewidth=2, label="EMA Smoothed")
+    
     plt.xlabel("Epoch")
     plt.ylabel("MSE Loss")
     plt.title("Training Loss Curve")
+    plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig(save_path, dpi=150, bbox_inches="tight")
     plt.show()
-

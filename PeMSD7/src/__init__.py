@@ -10,6 +10,7 @@ from .layer import (
 
 from .model import (
     MLP,
+    LSTM,
     GCN,
     ResGCN,
     GAT,
@@ -20,15 +21,28 @@ from .model import (
 )
 
 from .data_utils import (
-    normalize_adjacency_matrix,
-    prepare_traffic_data,
-    create_sequences,
+    # 数据加载
     load_data,
-    split_and_prepare_data,
+    # 数据归一化
+    normalize_data,
+    denormalize_data,
+    normalize_adjacency_matrix,
+    compute_k_hop_adjacency,
+    # 数据转换
+    to_tensor,
+    transpose_if_needed,
+    # 数据划分
+    split_data,
+    # 序列构建
+    create_sequences,
+    # DataLoader
+    create_dataloader,
+    # 一站式准备
+    prepare_data,
+    split_and_prepare_data,  # 向后兼容别名
 )
 
 from .train_eval import (
-    train_traffic_gcn_custom,
     evaluate_on_test,
     compute_metrics,
 )
@@ -50,6 +64,7 @@ __all__ = [
     "GatedTemporalConv",
     # models
     "MLP",
+    "LSTM",
     "GCN",
     "ResGCN",
     "GAT",
@@ -57,14 +72,26 @@ __all__ = [
     "TGCNCell",
     "STGCN",
     "STGCNBlock",
-    # data
-    "normalize_adjacency_matrix",
-    "prepare_traffic_data",
-    "create_sequences",
-    "load_data",
+    # data - 一站式
+    "prepare_data",
     "split_and_prepare_data",
+    # data - 加载
+    "load_data",
+    # data - 归一化
+    "normalize_data",
+    "denormalize_data",
+    "normalize_adjacency_matrix",
+    "compute_k_hop_adjacency",
+    # data - 转换
+    "to_tensor",
+    "transpose_if_needed",
+    # data - 划分
+    "split_data",
+    # data - 序列
+    "create_sequences",
+    # data - 加载器
+    "create_dataloader",
     # train
-    "train_traffic_gcn_custom",
     "evaluate_on_test",
     "compute_metrics",
     # visualization
