@@ -1,6 +1,6 @@
 # PeMSD7 交通流量预测 - 图神经网络模型库
 
-基于 PeMSD7 数据集的交通流量预测项目，包含多种图神经网络模型的实现与对比。
+基于 PeMSD7 数据集的交通流量预测的课程作业，由AI辅助完成
 
 ## 项目结构
 
@@ -23,7 +23,7 @@ PeMSD7/
 ├── notebooks/              # Jupyter Notebook
 │   ├── baseline_comparison.ipynb  # 基线模型对比
 │   ├── stgcn.ipynb         # STGCN 实现
-│   ├── mhstgcn.ipynb       # 多头时空注意力 STGCN
+│   ├── astgcn.ipynb       # ASTGCN 实现
 ├── config.yaml             # 配置文件
 ├── main.py                 # 主入口
 └── README.md               # 说明文档
@@ -46,9 +46,9 @@ PeMSD7/
 
 使用 PeMSD7 数据集（加州交通流量数据）：
 - 节点数量：228 个交通传感器
-- 数据来源：[PeMSD 数据集](https://pems.dot.ca.gov/)
+- 数据来源：[PeMSD 数据集](https://github.com/VeritasYin/STGCN_IJCAI-18)
 
-数据应放置在 `PeMSD7_Full/` 目录下：
+数据应放置在根目录的 `PeMSD7_Full/` 目录下：
 ```
 PeMSD7_Full/
 ├── PeMSD7_V_228.csv        # 流量数据
@@ -164,7 +164,6 @@ TemporalConv → GraphConv → TemporalConv + Residual → LayerNorm
 
 ## 引用
 
-如果使用本项目，请引用相关论文：
 
 - STGCN: [Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting](https://arxiv.org/abs/1709.04875)
 - GAT: [Graph Attention Networks](https://arxiv.org/abs/1710.10903)
