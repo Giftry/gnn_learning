@@ -1,0 +1,12 @@
+## Data
+PeMSD7_Full/
+
+## Output files
+*.csv
+*.png
+
+## Ai generated files
+CODE_WIKI.md
+
+## parper code
+Parper-code/

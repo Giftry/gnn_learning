@@ -1,0 +1,42 @@
+
+# 数据配置
+data:
+  data_dir: "./PeMSD7_Full"
+  num_nodes: 228
+  train_ratio: 0.7
+  val_ratio: 0.1
+  seq_length: 12
+  pred_length: 9
+
+# 模型配置
+# type: gcn, resgcn, gat, tgcn, stgcn, mlp, astgcn
+model:
+  type: "astgcn"  # 选择模型类型
+  hidden_dims: [64,32]  # 隐藏层通道维度
+  dropout: 0.1
+  
+  # ===== 通用参数 =====
+  # GAT专用参数
+  alpha: 0.2
+  n_heads: 4
+  
+  # ===== STGCN 专用参数 (用于 stgcn 模型) =====
+  # 空间卷积核大小 (Ks): 控制多跳邻居聚合范围
+  # Ks=3 表示聚合 0~2 跳邻居 (T₀, T₁, T₂)
+  Ks: 3
+  # 时间卷积核大小 (Kt): 控制时间依赖建模范围
+  # Kt=3 表示每次时间卷积使用3个时间步
+  Kt: 3
+
+
+# 训练配置
+training:
+  epochs: 200
+  learning_rate: 0.002
+  batch_size: 64
+  early_stopping_patience: 20
+
+# 可视化配置
+visualization:
+  plot: true
+  num_nodes_to_plot: 4
