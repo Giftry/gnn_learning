@@ -1,0 +1,14 @@
+# GCN 模型配置
+model:
+  type: "gcn"
+  hidden_dims: [64, 32, 32]
+  dropout: 0.2
+
+data:
+  seq_length: 20
+  pred_length: 1
+
+training:
+  epochs: 100
+  learning_rate: 0.02
+  batch_size: 32

@@ -1,0 +1,34 @@
+
+# 数据配置
+data:
+  data_dir: "./PeMSD7_Full"
+  num_nodes: 228
+  train_ratio: 0.8
+  seq_length: 20
+  pred_length: 1
+
+# 模型配置
+# type: gcn, resgcn, gat, tgcn, stgcn, mlp
+model:
+  type: "gcn"
+  # 当 model_config_path 为空时使用 hidden_dims 和 dropout
+  # 否则从 model_config_path 加载模型特定配置
+  model_config_path: ""  # 例如: "src/configs/gcn.yaml"
+  hidden_dims: [128, 64, 32]
+  dropout: 0.2
+  # k_hop: 邻接矩阵的跳数，用于多跳信息聚合（1=一度邻居，2=二度邻居，以此类推）
+  k_hop: 2
+  # GAT专用参数
+  alpha: 0.2
+  n_heads: 4
+
+# 训练配置
+training:
+  epochs: 200
+  learning_rate: 0.002
+  batch_size: 64
+
+# 可视化配置
+visualization:
+  plot: true
+  num_nodes_to_plot: 4
